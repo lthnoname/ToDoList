@@ -27,28 +27,33 @@ namespace ToDoList
             items = new ObservableCollection<ToDoItem>();
             conn = new MySqlConnection(connString);
             InitializeComponent();
+            this.DataContext = this;
             DisplayItem();
         }
 
         public void DisplayItem()
         {
-            
+
             try
             {
-                conn.Open();
-                String query = "Select content From TodoItem";
-                MySqlCommand cmd = new MySqlCommand(query, conn);
-
-                using (MySqlDataReader reader = cmd.ExecuteReader())
+                using (MySqlConnection tempConn = new MySqlConnection(connString)) // Dùng biến cục bộ và using
                 {
-                    while (reader.Read())
+                    tempConn.Open();
+                    string query = "Select content From TodoItem";
+                    MySqlCommand cmd = new MySqlCommand(query, tempConn);
+
+                    using (MySqlDataReader reader = cmd.ExecuteReader())
                     {
-                        items.Add(new ToDoItem(reader.GetString("content")));
+                        while (reader.Read())
+                        {
+                            items.Add(new ToDoItem(reader.GetString("content")));
+                        }
                     }
-                }
-            }catch(Exception e)
+                } // Tự động đóng kết nối khi kết thúc khối using
+            }
+            catch (Exception e)
             {
-                MessageBox.Show("Lỗi: " + e.ToString());
+                MessageBox.Show("Lỗi: " + e.Message);
             }
         }
 
@@ -63,25 +68,30 @@ namespace ToDoList
         private void AddBtn_Click(object sender, RoutedEventArgs e)
         {
             string s = this.Inputtb.Text;
-            try {
-                conn.Open();
-                string query = "Insert into TodoItem (content) Values (@content)";
-                MySqlCommand cmd = new MySqlCommand(query, conn);
-                cmd.Parameters.AddWithValue("@content", s);
-                items.Add(new ToDoItem(s));
-                int result = cmd.ExecuteNonQuery();
+            if (string.IsNullOrWhiteSpace(s)) return;
 
-                // Kiểm tra nếu có ít nhất 1 dòng được tác động
-                if (result > 0)
+            try
+            {
+                using (MySqlConnection tempConn = new MySqlConnection(connString))
                 {
-                    MessageBox.Show("Thêm dữ liệu thành công!");
+                    tempConn.Open();
+                    string query = "Insert into TodoItem (content) Values (@content)";
+                    MySqlCommand cmd = new MySqlCommand(query, tempConn);
+                    cmd.Parameters.AddWithValue("@content", s);
+
+                    int result = cmd.ExecuteNonQuery();
+                    if (result > 0)
+                    {
+                        items.Add(new ToDoItem(s)); // Cập nhật UI
+                        Inputtb.Text = ""; // Xóa nội dung sau khi thêm
+                        MessageBox.Show("Thêm dữ liệu thành công!");
+                    }
                 }
-            }catch(Exception ex)
+            }
+            catch (Exception ex)
             {
                 MessageBox.Show("Lỗi khi thêm: " + ex.Message);
             }
-            
-
         }
     }
 }

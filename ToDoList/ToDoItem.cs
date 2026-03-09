@@ -6,10 +6,10 @@ namespace ToDoList
 {
     public class ToDoItem
     {
-        public string Content { get; set; }
+        public string content { get; set; }
         public ToDoItem(string content)
         {
-            Content = content;
+            this.content = content;
         }
     }
 }
