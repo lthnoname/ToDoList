@@ -1,0 +1,100 @@
+﻿<Window x:Class="ToDoList.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ToDoList"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800"
+        WindowStyle="None" WindowStartupLocation="CenterScreen"
+        AllowsTransparency="True"
+        MouseLeftButtonDown="Window_MouseLeftButtonDown">
+    <Window.Resources>
+        <Style x:Key="RoundedButton" TargetType="Button">
+            <Setter Property="Background" Value="Orange"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="BorderThickness" Value="0"/>
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#45A049"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                        
+                        <Border CornerRadius="12"
+                            Background="{TemplateBinding Background}">
+
+                            <ContentPresenter
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"/>
+
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+        <Border CornerRadius="10"
+            BorderThickness="0 20 0 0"
+            BorderBrush="Bisque">
+        <Border.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="Aqua" Offset="0"/>
+                <GradientStop Color="Violet" Offset="0.75"/>
+            </LinearGradientBrush>
+        </Border.Background>
+
+        <Grid>
+            <Border
+                Margin="150 50 150 50"
+                Background="AliceBlue"
+                Opacity="0.4"
+                CornerRadius="20">
+
+                    <ItemsControl ItemsSource="{Binding items}" Height="230"
+                                  Width="450"
+                                  Margin="0 80 0 0">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="5*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="{Binding content}"/>
+                                <Button Grid.Column="1" x:Name="Deletebtn" Width="50" Height="50"/>
+
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+            </Border>
+            
+            <Border
+                CornerRadius="10"
+                BorderBrush="gray"
+                BorderThickness="1"
+                Background="White"
+                Padding="5"
+                Height="50"
+                Width="400"
+                Margin="0 0 90 220">
+                <TextBox x:Name="Inputtb" Height="50" Width="400" Margin="0 0 0 0"
+                        BorderThickness="0"
+                        Background="Transparent"
+                         FontSize="20"/>
+            </Border>
+            <Button x:Name="AddBtn" Height="50" Width="70" Margin="420 0 0 220"
+                    Content="Add"
+                    Click="AddBtn_Click"
+                    Style="{StaticResource RoundedButton}">
+            </Button>
+        </Grid>
+    </Border>
+</Window>
