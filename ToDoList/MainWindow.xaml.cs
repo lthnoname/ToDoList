@@ -18,7 +18,7 @@ namespace ToDoList
     /// </summary>
     public partial class MainWindow : Window
     {
-        public ObservableCollection<ToDoItem> items;
+        public ObservableCollection<ToDoItem> items { get; set; }
         string connString = "server=localhost;port=3306;Database=TodoList;user=root;password=32Ph@mculang;";
         MySqlConnection conn;
 

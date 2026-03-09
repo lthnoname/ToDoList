@@ -53,27 +53,29 @@
             <Border
                 Margin="150 50 150 50"
                 Background="AliceBlue"
-                Opacity="1"
                 CornerRadius="20">
 
-                    <ItemsControl ItemsSource="{Binding items}" Height="230"
-                                  Width="450"
-                                  Margin="0 80 0 0">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate>
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="5*"/>
-                                    <ColumnDefinition Width="*"/>
-                                </Grid.ColumnDefinitions>
-                                <TextBlock Grid.Column="0" Text="{Binding content}"/>
-                                <Button Grid.Column="1" x:Name="Deletebtn" Width="50" Height="50"/>
+                <Border BorderThickness="30 30 30 30">
+                    <ScrollViewer Height="200"
+                                  Margin="0 90">
+                        <ItemsControl ItemsSource="{Binding items}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="5*"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{Binding content}"/>
+                                        <Button Grid.Column="1" x:Name="Deletebtn" Width="40" Height="40"/>
 
-                            </Grid>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
-
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </Border>
+               
             </Border>
             
             <Border
